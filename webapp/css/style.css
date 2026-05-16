@@ -1,0 +1,12 @@
+/* Enter your custom styles here */
+/* Custom Red Border for Checkbox Validation */
+.errorBorder .sapMCbBg {
+    border: 2px solid #b22d6e !important; /* SAP standard red error color */
+    background-color: #fff5f5 !important;
+}
+
+/* Optional: Make the label turn red too */
+.errorBorder .sapMCbLabel {
+    color: #b22d6e;
+    font-weight: bold;
+}

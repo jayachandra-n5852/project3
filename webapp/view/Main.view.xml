@@ -1,0 +1,53 @@
+<mvc:View
+    controllerName="project3.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <App id="idAppControl">
+        <pages>
+            <Page title="Project3 - Data Entry">
+                <content>
+                    <f:SimpleForm 
+                        id="idSimpleForm"
+                        editable="true" 
+                        layout="ResponsiveGridLayout"
+                        title="User Details Form"
+                        columnsL="1"
+                        columnsM="1">
+                        <f:content>
+                            <core:Title text="General Information" />
+                            
+                            <Label text="Full Name" required="true" labelFor="idName" />
+                            <Input id="idName" value="{/fullName}" placeholder="Enter full name..." />
+
+                            <Label text="Email" required="true" labelFor="idEmail" />
+                            <Input id="idEmail" value="{/email}" type="Email" placeholder="email@example.com" />
+
+                            <Label text="Phone Number" required="true" labelFor="idPhone" />
+                            <Input id="idPhone" value="{/phone}" type="Tel" placeholder="1234567890" maxLength="10" />
+
+                            <Label text="Bio / Comments" labelFor="idBio" />
+                            <TextArea id="idBio" value="{/bio}" rows="3" maxLength="100" showExceededText="true" placeholder="Tell us about yourself..." />
+
+                            <Label text="Terms &amp; Conditions" required="true" labelFor="idCheck" />
+                            <CheckBox id="idCheck" selected="{/terms}" text="I agree to the terms" />
+
+                            <Label text="Notifications" labelFor="idSwitch" />
+                            <Switch id="idSwitch" state="{/notifications}" customTextOn="Yes" customTextOff="No" />
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+                <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <Button id="idValidateBtn" text="Validate" type="Emphasized" press="onValidate" />
+                        <Button id="idSaveBtn" text="Save" type="Success" press="onSave" visible="false" />
+                        <Button id="idCancelBtn" text="Cancel" type="Transparent" press="onCancel" />
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
